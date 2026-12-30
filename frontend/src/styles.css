@@ -22,7 +22,7 @@ button, select, input, textarea { font: inherit; }
 /* ---------- menu canvas: every size is in cqw so it scales to any width (screen, print, export) ---------- */
 .stage { padding: 1.2rem; display: flex; justify-content: center; }
 .paper-frame { position: relative; flex: none; width: min(100%, 1200px, calc((100vh - 14rem) * var(--paper-ratio)));
-  aspect-ratio: var(--paper-ratio); overflow: hidden; background: #fff; box-shadow: 0 6px 24px #0003; }
+  aspect-ratio: var(--paper-ratio); overflow: hidden; background: var(--menu-bg, #fff); box-shadow: 0 6px 24px #0003; }
 .menu { position: absolute; top: 0; left: 50%; container-type: inline-size; width: 100%; max-width: none;
   transform: translateX(-50%) scale(var(--fit-scale, 1)); transform-origin: top center;
   background: var(--menu-bg, var(--sky)); color: var(--menu-text, var(--ink));
@@ -84,9 +84,9 @@ button, select, input, textarea { font: inherit; }
 
 /* ---------- items ---------- */
 .items { display: grid; gap: 1.2cqw; align-items: start; align-content: center; min-width: 0; }
-.item { position: relative; display: flex; flex-direction: column; align-items: center; gap: .3cqw; min-width: 0; }
-.pic { display: block; width: 100%; aspect-ratio: var(--item-photo-ratio, 1.25); cursor: pointer; }
-.pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.item { position: relative; display: flex; flex-direction: column; align-items: center; gap: .3cqw; min-width: 0; min-height: 0; }
+.pic { display: block; width: 100%; height: auto; min-height: 0; aspect-ratio: var(--item-photo-ratio, 1.25); overflow: hidden; cursor: pointer; }
+.pic img { width: 100%; height: 100%; min-height: 0; object-fit: contain; display: block; }
 .ph { display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center;
   border: .25cqw dashed var(--menu-bg, var(--sky-deep)); border-radius: 1cqw; color: #6b8794; font-size: 1.3cqw; line-height: 1.2; }
 .name { width: 100%; text-align: center; font-weight: 700; font-size: 1.55cqw; padding: 0; }
@@ -156,7 +156,7 @@ button, select, input, textarea { font: inherit; }
   .toolbar { display: none; }
   .editor-tools { display: none; }
   .stage { display: block; width: 100%; height: 100%; padding: 0; }
-  .paper-frame { width: 100%; max-width: none; height: auto; margin: 0; overflow: hidden; background: transparent; box-shadow: none; break-inside: avoid; }
+  .paper-frame { width: 100%; max-width: none; height: 100%; margin: 0; aspect-ratio: auto; overflow: hidden; background: var(--menu-bg, #fff); box-shadow: none; break-inside: avoid; }
   .menu { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .no-export { display: none !important; }
   ::placeholder { color: transparent; }

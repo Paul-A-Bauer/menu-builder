@@ -20,9 +20,9 @@ const PAPER_DIMENSIONS = {
   Letter: [8.5, 11],
   Legal: [8.5, 14],
   Tabloid: [11, 17],
-  A3: [297, 420],
-  A4: [210, 297],
-  A5: [148, 210],
+  A3: [297 / 25.4, 420 / 25.4],
+  A4: [210 / 25.4, 297 / 25.4],
+  A5: [148 / 25.4, 210 / 25.4],
 };
 
 export default function App() {
@@ -46,7 +46,10 @@ export default function App() {
   const paperRatio = printSettings.orientation === 'Landscape'
     ? paperHeight / paperWidth
     : paperWidth / paperHeight;
-  const paperStyle = { '--paper-ratio': paperRatio };
+  const paperStyle = {
+    '--paper-ratio': paperRatio,
+    '--menu-bg': menu?.theme?.background ?? DEFAULT_THEME.background,
+  };
 
   const refreshList = useCallback(async () => setMenus(await api.listMenus()), []);
   const refreshLibrary = useCallback(async () => setLibraryItems(await api.listLibraryItems()), []);
@@ -83,7 +86,11 @@ export default function App() {
       style.id = 'menu-print-page-size';
       document.head.append(style);
     }
-    style.textContent = `@page { size: ${print.paperSize.toLowerCase()} ${print.orientation.toLowerCase()}; margin: .4in; }`;
+    const [width, height] = PAPER_DIMENSIONS[print.paperSize] ?? PAPER_DIMENSIONS.Letter;
+    const pageSize = print.orientation === 'Landscape'
+      ? `${height}in ${width}in`
+      : `${width}in ${height}in`;
+    style.textContent = `@page { size: ${pageSize}; margin: 0; }`;
   }, [menu?.print?.paperSize, menu?.print?.orientation]);
 
   useLayoutEffect(() => {
@@ -290,8 +297,8 @@ export default function App() {
       unit: 'in',
       format: print.paperSize.toLowerCase(),
     });
-    const pw = pdf.internal.pageSize.getWidth() - 0.8;
-    const ph = pdf.internal.pageSize.getHeight() - 0.8;
+    const pw = pdf.internal.pageSize.getWidth();
+    const ph = pdf.internal.pageSize.getHeight();
     const ratio = el.offsetWidth / el.offsetHeight;
     const w = Math.min(pw, ph * ratio);
     const x = (pdf.internal.pageSize.getWidth() - w) / 2;
